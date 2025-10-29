@@ -1,0 +1,20 @@
+app = "_FLY_APP_NAME_"
+primary_region = "_FLY_REGION_"
+
+[build]
+  image = "wordpress:php8.3-apache"
+
+[env]
+  WP_HOME = "_WP_URL_"
+  WP_SITEURL = "_WP_URL_"
+
+[[mounts]]
+  source = "wp_content"
+  destination = "/var/www/html/wp-content"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
